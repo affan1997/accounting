@@ -1,10 +1,13 @@
 <?php
 
 use Livewire\Component;
+use Livewire\Attributes\Validate;
 use App\Models\Transaction;
 new class extends Component
 {
+    #[Validate('required|min:3')]
     public $description = '';
+    #[Validate('required')]
     public $date_of_transaction = '';
     public function save_transaction(){
         Transaction::create([
