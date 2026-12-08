@@ -1,15 +1,19 @@
 <?php
 
 use Livewire\Component;
+use Livewire\Attributes\Validate;
 use App\Models\Account;
 use Illuminate\Support\Facades\DB;
 new class extends Component
 {
+    #[Validate('required|min:3')]
     public $account_name = '';
+    #[Validate('required')]
     public $head = '';
     public $normal_balance = '';
     public function save_account(){
-        DB::table('accounts')->insert([
+        $this->validate();
+        Account::create([
             'name' => str_replace(['And','To','Of','For', 'A', 'The'],['and', 'to', 'of', 'for', 'a', 'the'],ucwords(strtolower($this->account_name))),
             'head' => $this->head,
             'normal_balance' => $this->normal_balance
